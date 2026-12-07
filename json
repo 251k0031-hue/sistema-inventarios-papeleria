@@ -1,0 +1,24 @@
+{
+  "empresa": "Papelería \"Punto y Coma\"",
+  "fechaExportacion": "2026-12-06T22:31:00.000Z",
+  "productos": [
+    { "id": 1, "nombre": "Paquete 500 Hojas Blancas Carta", "categoria": "Papelería", "stock": 42, "rop": 25, "precio": 115.0, "demanda": 1400, "costoOrden": 150, "costoMantener": 14 },
+    { "id": 2, "nombre": "Cuaderno Profesional Raya 100h", "categoria": "Escolar", "stock": 14, "rop": 20, "precio": 34.5, "demanda": 1800, "costoOrden": 120, "costoMantener": 6 },
+    { "id": 3, "nombre": "Caja 12 Bolígrafos Punto Medio", "categoria": "Escritura", "stock": 12, "rop": 18, "precio": 48.0, "demanda": 950, "costoOrden": 95, "costoMantener": 7 },
+    { "id": 4, "nombre": "Calculadora Científica 240 Func.", "categoria": "Cómputo y Arte", "stock": 16, "rop": 10, "precio": 245.0, "demanda": 420, "costoOrden": 180, "costoMantener": 25 },
+    { "id": 5, "nombre": "Folder Tamaño Carta Manila (Paq 25)", "categoria": "Oficina", "stock": 28, "rop": 15, "precio": 56.0, "demanda": 800, "costoOrden": 90, "costoMantener": 8 },
+    { "id": 6, "nombre": "Pegamento en Barra 21g", "categoria": "Escolar", "stock": 15, "rop": 22, "precio": 18.5, "demanda": 1500, "costoOrden": 75, "costoMantener": 4 },
+    { "id": 7, "nombre": "Juego de Geometría Flexible", "categoria": "Escolar", "stock": 24, "rop": 12, "precio": 42.0, "demanda": 650, "costoOrden": 85, "costoMantener": 6 },
+    { "id": 8, "nombre": "Marcatexto Fluorescente (Blíster 4)", "categoria": "Escritura", "stock": 19, "rop": 14, "precio": 52.0, "demanda": 720, "costoOrden": 80, "costoMantener": 7 },
+    { "id": 9, "nombre": "Engrapadora Metálica Estándar", "categoria": "Oficina", "stock": 11, "rop": 8, "precio": 135.0, "demanda": 310, "costoOrden": 110, "costoMantener": 15 },
+    { "id": 10, "nombre": "Block Notas Adhesivas 3x3\"", "categoria": "Oficina", "stock": 33, "rop": 16, "precio": 24.0, "demanda": 900, "costoOrden": 70, "costoMantener": 5 }
+  ],
+  "kardex": [
+    { "fecha": "06/12/2026 08:15", "producto": "Paquete 500 Hojas Blancas Carta", "tipo": "Entrada / Compra", "cantidad": "+30", "saldo": 42 },
+    { "fecha": "06/12/2026 09:02", "producto": "Cuaderno Profesional Raya 100h", "tipo": "Salida / Venta", "cantidad": "-6", "saldo": 14 },
+    { "fecha": "06/12/2026 09:40", "producto": "Caja 12 Bolígrafos Punto Medio", "tipo": "Salida / Venta", "cantidad": "-4", "saldo": 12 },
+    { "fecha": "06/12/2026 10:12", "producto": "Calculadora Científica 240 Func.", "tipo": "Entrada / Compra", "cantidad": "+10", "saldo": 16 },
+    { "fecha": "06/12/2026 11:05", "producto": "Pegamento en Barra 21g", "tipo": "Salida / Venta", "cantidad": "-8", "saldo": 15 },
+    { "fecha": "06/12/2026 11:30", "producto": "Block Notas Adhesivas 3x3\"", "tipo": "Entrada / Compra", "cantidad": "+20", "saldo": 33 }
+  ]
+}
