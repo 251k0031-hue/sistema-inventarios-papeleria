@@ -1,59 +1,628 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Graficación | ISC</title>
-    <link rel="stylesheet" href="css/style.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Papelería "Punto y Coma" — Sistema de Control de Inventarios</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #F8FAFC;
+      color: #0F172A;
+    }
+    .tarjeta-panel {
+      background: #FFFFFF;
+      border: 1px solid #E2E8F0;
+      border-radius: 12px;
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03);
+    }
+  </style>
 </head>
-<body>
+<body class="min-h-screen pb-14">
 
-    <header>
-        <h1>Portafolio web de Prácticas - Graficación</h1>
-        <p><strong>Alumno:</strong> [Daniela] | <strong>Matrícula:</strong> [Tu numero de control]</p>
-        <p>Ingeniería en Sistemas Computacionales - 3er Semestre</p>
-    </header>
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 pt-8">
+    <!-- Encabezado principal -->
+    <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-7">
+      <div>
+        <div class="flex items-center gap-2.5">
+          <div class="w-8 h-8 rounded-lg bg-blue-50 border border-blue-100 flex items-center justify-center text-blue-600">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/>
+              <polyline points="3.27 6.96 12 12.01 20.73 6.96"/>
+              <line x1="12" y1="22.08" x2="12" y2="12"/>
+            </svg>
+          </div>
+          <h1 class="text-xl sm:text-2xl font-bold text-slate-900 tracking-tight">Papelería "Punto y Coma"</h1>
+        </div>
+        <p class="text-xs sm:text-sm text-slate-500 mt-1">Sistema de Control de Inventarios (Modelo de Revisión Continua)</p>
+      </div>
 
-    <main>
-        <section class="unidad-seccion">
-            <h2>Unidad 1: Introducción a los ambientes de graficación</h2>
-            <div class="grid-actividades">
-                
-                <div class="tarjeta-actividad">
-                    <h3>Actividad 1.1: Primitivas</h3>
-                    <p>sistema de coordenadas del Canvas, trazar formas básicas y controlar posiciones (x, y), anchos, altos y propiedades de color iniciales mediante código.</p>
-                    <a href="#" target="_blank" class="btn-enlace">Ver Proyecto 2D</a>
-                </div>
+      <div class="flex flex-wrap items-center gap-2.5">
+        <button onclick="abrirModalSQL()" class="px-3.5 py-2 text-xs sm:text-sm font-medium text-slate-700 bg-white border border-slate-200 rounded-lg hover:bg-slate-50 transition">
+          Ver Base de Datos (SQL)
+        </button>
+        <button onclick="exportarJSON()" class="px-3.5 py-2 text-xs sm:text-sm font-medium text-slate-700 bg-white border border-slate-200 rounded-lg hover:bg-slate-50 transition">
+          Exportar JSON
+        </button>
+        <button onclick="abrirModalProducto()" class="inline-flex items-center gap-1.5 px-4 py-2 text-xs sm:text-sm font-semibold text-white bg-blue-600 rounded-lg hover:bg-blue-700 shadow-sm transition">
+          <span>+</span> Nuevo Producto
+        </button>
+      </div>
+    </div>
 
-                <div class="tarjeta-actividad">
-                    <h3>Actividad 1.2: Colores</h3>
-                    <p>Aplicación de los formatos para uso de colores en el lienzo.</p>
-                    <a href="https://editor.p5js.org/palomasabido/full/WoSkiIJzV" target="_blank" class="btn-enlace">Ver Proyecto </a>
-                </div>
+    <!-- 3 Tarjetas KPI superiores -->
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-7">
+      <!-- KPI 1: Referencias -->
+      <div class="tarjeta-panel p-5 flex items-center gap-4">
+        <div class="w-11 h-11 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center shrink-0">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/>
+          </svg>
+        </div>
+        <div>
+          <p class="text-xs font-medium text-slate-500">Total Referencias (SKUs)</p>
+          <p id="kpi-skus" class="text-2xl font-bold text-slate-900 mt-0.5">0</p>
+        </div>
+      </div>
 
+      <!-- KPI 2: Valor del Inventario -->
+      <div class="tarjeta-panel p-5 flex items-center gap-4">
+        <div class="w-11 h-11 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center shrink-0">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/>
+            <polyline points="17 6 23 6 23 12"/>
+          </svg>
+        </div>
+        <div>
+          <p class="text-xs font-medium text-slate-500">Valor del Inventario</p>
+          <p id="kpi-valor" class="text-2xl font-bold text-slate-900 mt-0.5">$0.00</p>
+        </div>
+      </div>
+
+      <!-- KPI 3: Alertas de Reorden -->
+      <div class="rounded-xl border border-rose-200 bg-rose-50/70 p-5 flex items-center gap-4">
+        <div class="w-11 h-11 rounded-xl bg-rose-100 text-rose-600 flex items-center justify-center shrink-0">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/>
+            <line x1="12" y1="9" x2="12" y2="13"/>
+            <line x1="12" y1="17" x2="12.01" y2="17"/>
+          </svg>
+        </div>
+        <div>
+          <p class="text-xs font-medium text-rose-800">Alertas de Reorden (ROP)</p>
+          <p id="kpi-alertas" class="text-2xl font-bold text-rose-950 mt-0.5">0</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- TABLA 1: Catálogo de Productos -->
+    <div class="tarjeta-panel overflow-hidden mb-7">
+      <div class="px-6 py-4 border-b border-slate-100 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+        <div>
+          <h2 class="text-base font-semibold text-slate-900">1. Catálogo de Productos</h2>
+          <p class="text-xs text-slate-400">Tabla principal de existencias y control rápido de entradas/salidas</p>
+        </div>
+        <div class="relative w-full sm:w-64">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+          </svg>
+          <input
+            type="text"
+            id="buscador"
+            oninput="actualizarPantalla()"
+            placeholder="Buscar por nombre..."
+            class="w-full pl-9 pr-3 py-1.5 text-xs sm:text-sm bg-slate-50 border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500"
+          />
+        </div>
+      </div>
+
+      <div class="overflow-x-auto">
+        <table class="w-full text-left border-collapse">
+          <thead>
+            <tr class="border-b border-slate-100 text-[11px] font-semibold uppercase tracking-wider text-slate-400 bg-slate-50/50">
+              <th class="py-3.5 px-6">Producto</th>
+              <th class="py-3.5 px-4">Categoría</th>
+              <th class="py-3.5 px-4 text-center">Stock Actual</th>
+              <th class="py-3.5 px-4 text-center">Pto. Reorden (ROP)</th>
+              <th class="py-3.5 px-4 text-right">Precio Ud.</th>
+              <th class="py-3.5 px-6 text-center">Operaciones</th>
+            </tr>
+          </thead>
+          <tbody id="tabla-catalogo" class="divide-y divide-slate-100 text-sm"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- TABLA 2: Parámetros de Investigación de Operaciones (EOQ y ABC) -->
+    <div class="tarjeta-panel overflow-hidden mb-7">
+      <div class="px-6 py-4 border-b border-slate-100 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+        <div>
+          <h2 class="text-base font-semibold text-slate-900">2. Parámetros de Investigación de Operaciones (EOQ y Clasificación ABC)</h2>
+          <p class="text-xs text-slate-400">Cálculo determinístico: Q* = √(2DS / H) y jerarquización Pareto por valor de consumo anual</p>
+        </div>
+        <span class="text-[11px] font-medium text-blue-700 bg-blue-50 border border-blue-100 px-2.5 py-1 rounded-md self-start sm:self-auto">
+          Modelo Determinístico
+        </span>
+      </div>
+
+      <div class="overflow-x-auto">
+        <table class="w-full text-left border-collapse">
+          <thead>
+            <tr class="border-b border-slate-100 text-[11px] font-semibold uppercase tracking-wider text-slate-400 bg-slate-50/50">
+              <th class="py-3.5 px-6">Producto</th>
+              <th class="py-3.5 px-4 text-right">Demanda Anual (D)</th>
+              <th class="py-3.5 px-4 text-right">Lote Óptimo EOQ (Q*)</th>
+              <th class="py-3.5 px-4 text-center">Ciclo Pedido</th>
+              <th class="py-3.5 px-4 text-right">Consumo Anual ($)</th>
+              <th class="py-3.5 px-6 text-center">Clasificación ABC</th>
+            </tr>
+          </thead>
+          <tbody id="tabla-io" class="divide-y divide-slate-100 text-sm"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- TABLA 3: Bitácora de Movimientos (Kardex) -->
+    <div class="tarjeta-panel overflow-hidden">
+      <div class="px-6 py-4 border-b border-slate-100 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+        <div>
+          <h2 class="text-base font-semibold text-slate-900">3. Bitácora de Movimientos (Kardex)</h2>
+          <p class="text-xs text-slate-400">Historial automático almacenado en base de datos local (localStorage)</p>
+        </div>
+        <button onclick="restaurarDatosIniciales()" class="text-xs text-slate-500 hover:text-rose-600 font-medium underline self-start sm:self-auto">
+          Restaurar Datos Iniciales
+        </button>
+      </div>
+
+      <div class="overflow-x-auto">
+        <table class="w-full text-left border-collapse">
+          <thead>
+            <tr class="border-b border-slate-100 text-[11px] font-semibold uppercase tracking-wider text-slate-400 bg-slate-50/50">
+              <th class="py-3.5 px-6">Fecha y Hora</th>
+              <th class="py-3.5 px-4">Producto</th>
+              <th class="py-3.5 px-4">Tipo de Movimiento</th>
+              <th class="py-3.5 px-4 text-center">Cantidad</th>
+              <th class="py-3.5 px-6 text-right">Saldo Resultante</th>
+            </tr>
+          </thead>
+          <tbody id="tabla-kardex" class="divide-y divide-slate-100 text-sm"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: Nuevo Producto -->
+  <div id="modal-producto" class="fixed inset-0 bg-slate-900/40 backdrop-blur-[1px] hidden items-center justify-center p-4 z-50">
+    <div class="bg-white rounded-xl border border-slate-200 max-w-md w-full p-6 shadow-xl">
+      <div class="flex items-center justify-between pb-3 border-b border-slate-100">
+        <h3 class="text-base font-bold text-slate-900">Agregar Nuevo Producto</h3>
+        <button onclick="cerrarModalProducto()" class="text-slate-400 hover:text-slate-600 text-lg leading-none">&times;</button>
+      </div>
+
+      <form id="form-producto" onsubmit="guardarNuevoProducto(event)" class="mt-4 space-y-3.5 text-sm">
+        <div>
+          <label class="block text-xs font-medium text-slate-600 mb-1">Nombre del Artículo</label>
+          <input type="text" id="inp-nombre" required placeholder="Ej. Marcador Permanente Negro" class="w-full px-3 py-2 border border-slate-200 rounded-lg focus:outline-none focus:border-blue-500" />
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-medium text-slate-600 mb-1">Categoría</label>
+            <select id="inp-categoria" class="w-full px-3 py-2 border border-slate-200 rounded-lg bg-white focus:outline-none focus:border-blue-500">
+              <option value="Papelería">Papelería</option>
+              <option value="Escritura">Escritura</option>
+              <option value="Escolar">Escolar</option>
+              <option value="Oficina">Oficina</option>
+              <option value="Cómputo y Arte">Cómputo y Arte</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-medium text-slate-600 mb-1">Precio Unitario ($)</label>
+            <input type="number" id="inp-precio" step="0.01" min="0.1" required placeholder="18.50" class="w-full px-3 py-2 border border-slate-200 rounded-lg focus:outline-none focus:border-blue-500" />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-medium text-slate-600 mb-1">Stock Inicial</label>
+            <input type="number" id="inp-stock" min="0" required placeholder="30" class="w-full px-3 py-2 border border-slate-200 rounded-lg focus:outline-none focus:border-blue-500" />
+          </div>
+          <div>
+            <label class="block text-xs font-medium text-slate-600 mb-1">Punto de Reorden (ROP)</label>
+            <input type="number" id="inp-rop" min="1" required placeholder="15" class="w-full px-3 py-2 border border-slate-200 rounded-lg focus:outline-none focus:border-blue-500" />
+          </div>
+        </div>
+
+        <div class="pt-2 border-t border-slate-100">
+          <p class="text-[11px] font-semibold uppercase tracking-wide text-slate-400 mb-2">Parámetros para Cálculo EOQ</p>
+          <div class="grid grid-cols-3 gap-2.5">
+            <div>
+              <label class="block text-[11px] text-slate-500 mb-1">Demanda Anual (D)</label>
+              <input type="number" id="inp-demanda" min="1" value="600" required class="w-full px-2.5 py-1.5 border border-slate-200 rounded-lg text-xs" />
             </div>
-        </section>
-
-        <section class="unidad-seccion">
-            <h2>Unidad 2: Graficación 2D</h2>
-            <div class="grid-actividades">
-                
-                <div class="tarjeta-actividad">
-                    <h3>Actividad 2.1: Traslación</h3>
-                    <p>Implementación de transformaciones lineales (traslación y rotación) aislando la matriz gráfica mediante push() y pop().</p>
-                    <a href="#" target="_blank" class="btn-enlace">Ver Proyecto</a>
-                </div>
-
-                <div class="tarjeta-actividad">
-                    <h3>Actividad 2.2: Mini-Proyecto </h3>
-                    <p>Replica de un videojuego clásico aplicando Programación Orientada a Objetos, lógica de colisiones y vectores.</p>
-                    <a href="#" target="_blank" class="btn-enlace">Jugar Ahora</a>
-                </div>
-
+            <div>
+              <label class="block text-[11px] text-slate-500 mb-1">Costo Orden (S)</label>
+              <input type="number" id="inp-orden" step="0.1" min="1" value="80" required class="w-full px-2.5 py-1.5 border border-slate-200 rounded-lg text-xs" />
             </div>
-        </section>
+            <div>
+              <label class="block text-[11px] text-slate-500 mb-1">Costo Mant. (H)</label>
+              <input type="number" id="inp-mantener" step="0.1" min="0.1" value="6" required class="w-full px-2.5 py-1.5 border border-slate-200 rounded-lg text-xs" />
+            </div>
+          </div>
+        </div>
 
-        </main>
+        <div class="flex justify-end gap-2 pt-3">
+          <button type="button" onclick="cerrarModalProducto()" class="px-4 py-2 text-xs font-medium text-slate-600 bg-slate-100 rounded-lg hover:bg-slate-200">
+            Cancelar
+          </button>
+          <button type="submit" class="px-4 py-2 text-xs font-semibold text-white bg-blue-600 rounded-lg hover:bg-blue-700">
+            Guardar Producto
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
 
+  <!-- MODAL: Esquema Base de Datos SQL y Arquitectura -->
+  <div id="modal-sql" class="fixed inset-0 bg-slate-900/40 backdrop-blur-[1px] hidden items-center justify-center p-4 z-50">
+    <div class="bg-white rounded-xl border border-slate-200 max-w-2xl w-full p-6 shadow-xl max-h-[88vh] flex flex-col">
+      <div class="flex items-center justify-between pb-3 border-b border-slate-100">
+        <div>
+          <h3 class="text-base font-bold text-slate-900">Base de Datos Relacional (3 Tablas) y Modelo Sistémico</h3>
+          <p class="text-xs text-slate-500">Persistencia local activa en clave: <code class="text-blue-600">inventario_punto_y_coma_v1</code></p>
+        </div>
+        <button onclick="cerrarModalSQL()" class="text-slate-400 hover:text-slate-600 text-lg leading-none">&times;</button>
+      </div>
+
+      <div class="overflow-y-auto mt-4 space-y-4 text-xs">
+        <div class="bg-blue-50/70 border border-blue-100 rounded-lg p-3.5 text-slate-700">
+          <p class="font-semibold text-blue-900 mb-1">Estructura Entrada → Proceso (3) → Salida:</p>
+          <ul class="list-disc pl-4 space-y-1">
+            <li><strong>Entrada:</strong> Alta de artículos, ajuste rápido (+ / −) y parámetros determinísticos (D, S, H, L).</li>
+            <li><strong>Proceso (3):</strong> (1) Actualización de stock y Kardex, (2) Cálculo de EOQ y tiempo de ciclo, (3) Evaluación ROP y clasificación ABC.</li>
+            <li><strong>Salida:</strong> Tarjetas KPI superiores, 3 tablas sincronizadas, alertas de déficit y respaldo JSON.</li>
+          </ul>
+        </div>
+
+        <pre class="bg-slate-900 text-slate-100 p-4 rounded-lg overflow-x-auto text-[11px] leading-relaxed"><code>CREATE DATABASE papeleria_punto_y_coma;
+USE papeleria_punto_y_coma;
+
+-- Tabla 1: Catálogo de Productos
+CREATE TABLE productos (
+  id_producto INT PRIMARY KEY AUTO_INCREMENT,
+  nombre VARCHAR(120) NOT NULL,
+  categoria VARCHAR(60) NOT NULL,
+  stock_actual INT NOT NULL DEFAULT 0,
+  punto_reorden INT NOT NULL,
+  precio_unitario DECIMAL(10,2) NOT NULL
+);
+
+-- Tabla 2: Parámetros de Investigación de Operaciones
+CREATE TABLE parametros_io (
+  id_parametro INT PRIMARY KEY AUTO_INCREMENT,
+  id_producto INT NOT NULL,
+  demanda_anual INT NOT NULL,
+  costo_orden DECIMAL(10,2) NOT NULL,
+  costo_mantener DECIMAL(10,2) NOT NULL,
+  FOREIGN KEY (id_producto) REFERENCES productos(id_producto) ON DELETE CASCADE
+);
+
+-- Tabla 3: Bitácora de Movimientos (Kardex)
+CREATE TABLE movimientos_kardex (
+  id_movimiento INT PRIMARY KEY AUTO_INCREMENT,
+  id_producto INT NOT NULL,
+  fecha_hora DATETIME DEFAULT CURRENT_TIMESTAMP,
+  tipo_movimiento VARCHAR(40) NOT NULL,
+  cantidad INT NOT NULL,
+  saldo_resultante INT NOT NULL,
+  FOREIGN KEY (id_producto) REFERENCES productos(id_producto) ON DELETE CASCADE
+);</code></pre>
+      </div>
+
+      <div class="flex justify-end pt-4 border-t border-slate-100 mt-4">
+        <button onclick="cerrarModalSQL()" class="px-4 py-2 text-xs font-semibold text-white bg-slate-800 rounded-lg hover:bg-slate-900">
+          Cerrar
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const CLAVE_STORAGE = 'inventario_punto_y_coma_v1';
+
+    const productosIniciales = [
+      { id: 1, nombre: 'Paquete 500 Hojas Blancas Carta', categoria: 'Papelería', stock: 42, rop: 25, precio: 115.00, demanda: 1400, costoOrden: 150, costoMantener: 14 },
+      { id: 2, nombre: 'Cuaderno Profesional Raya 100h', categoria: 'Escolar', stock: 14, rop: 20, precio: 34.50, demanda: 1800, costoOrden: 120, costoMantener: 6 },
+      { id: 3, nombre: 'Caja 12 Bolígrafos Punto Medio', categoria: 'Escritura', stock: 12, rop: 18, precio: 48.00, demanda: 950, costoOrden: 95, costoMantener: 7 },
+      { id: 4, nombre: 'Calculadora Científica 240 Func.', categoria: 'Cómputo y Arte', stock: 16, rop: 10, precio: 245.00, demanda: 420, costoOrden: 180, costoMantener: 25 },
+      { id: 5, nombre: 'Folder Tamaño Carta Manila (Paq 25)', categoria: 'Oficina', stock: 28, rop: 15, precio: 56.00, demanda: 800, costoOrden: 90, costoMantener: 8 },
+      { id: 6, nombre: 'Pegamento en Barra 21g', categoria: 'Escolar', stock: 15, rop: 22, precio: 18.50, demanda: 1500, costoOrden: 75, costoMantener: 4 },
+      { id: 7, nombre: 'Juego de Geometría Flexible', categoria: 'Escolar', stock: 24, rop: 12, precio: 42.00, demanda: 650, costoOrden: 85, costoMantener: 6 },
+      { id: 8, nombre: 'Marcatexto Fluorescente (Blíster 4)', categoria: 'Escritura', stock: 19, rop: 14, precio: 52.00, demanda: 720, costoOrden: 80, costoMantener: 7 },
+      { id: 9, nombre: 'Engrapadora Metálica Estándar', categoria: 'Oficina', stock: 11, rop: 8, precio: 135.00, demanda: 310, costoOrden: 110, costoMantener: 15 },
+      { id: 10, nombre: 'Block Notas Adhesivas 3x3"', categoria: 'Oficina', stock: 33, rop: 16, precio: 24.00, demanda: 900, costoOrden: 70, costoMantener: 5 }
+    ];
+
+    const kardexInicial = [
+      { fecha: '06/12/2026 08:15', producto: 'Paquete 500 Hojas Blancas Carta', tipo: 'Entrada / Compra', cantidad: '+30', saldo: 42 },
+      { fecha: '06/12/2026 09:02', producto: 'Cuaderno Profesional Raya 100h', tipo: 'Salida / Venta', cantidad: '-6', saldo: 14 },
+      { fecha: '06/12/2026 09:40', producto: 'Caja 12 Bolígrafos Punto Medio', tipo: 'Salida / Venta', cantidad: '-4', saldo: 12 },
+      { fecha: '06/12/2026 10:12', producto: 'Calculadora Científica 240 Func.', tipo: 'Entrada / Compra', cantidad: '+10', saldo: 16 },
+      { fecha: '06/12/2026 11:05', producto: 'Pegamento en Barra 21g', tipo: 'Salida / Venta', cantidad: '-8', saldo: 15 },
+      { fecha: '06/12/2026 11:30', producto: 'Block Notas Adhesivas 3x3"', tipo: 'Entrada / Compra', cantidad: '+20', saldo: 33 }
+    ];
+
+    let estado = {
+      productos: [],
+      kardex: []
+    };
+
+    function iniciarSistema() {
+      const guardado = localStorage.getItem(CLAVE_STORAGE);
+      if (guardado) {
+        estado = JSON.parse(guardado);
+      } else {
+        estado = {
+          productos: JSON.parse(JSON.stringify(productosIniciales)),
+          kardex: JSON.parse(JSON.stringify(kardexInicial))
+        };
+        guardarEnLocalStorage();
+      }
+      actualizarPantalla();
+    }
+
+    function guardarEnLocalStorage() {
+      localStorage.setItem(CLAVE_STORAGE, JSON.stringify(estado));
+    }
+
+    function calcularModelosIO() {
+      const conConsumo = estado.productos.map(p => {
+        const eoq = Math.round(Math.sqrt((2 * p.demanda * p.costoOrden) / p.costoMantener));
+        const cicloDias = Math.max(1, Math.round((365 * eoq) / p.demanda));
+        const consumoAnual = p.demanda * p.precio;
+        return { ...p, eoq, cicloDias, consumoAnual };
+      });
+
+      const ordenados = [...conConsumo].sort((a, b) => b.consumoAnual - a.consumoAnual);
+      const totalConsumo = ordenados.reduce((acc, item) => acc + item.consumoAnual, 0) || 1;
+
+      let acumulado = 0;
+      const mapaABC = {};
+      ordenados.forEach(item => {
+        acumulado += item.consumoAnual;
+        const porcentaje = (acumulado / totalConsumo) * 100;
+        let clase = 'C';
+        if (porcentaje <= 80) clase = 'A';
+        else if (porcentaje <= 95) clase = 'B';
+        mapaABC[item.id] = clase;
+      });
+
+      return conConsumo.map(item => ({
+        ...item,
+        claseABC: mapaABC[item.id]
+      }));
+    }
+
+    function actualizarPantalla() {
+      const textoFiltro = document.getElementById('buscador').value.toLowerCase().trim();
+      const datosIO = calcularModelosIO();
+
+      const totalSkus = estado.productos.length;
+      const valorTotal = estado.productos.reduce((sum, p) => sum + (p.stock * p.precio), 0);
+      const totalAlertas = estado.productos.filter(p => p.stock <= p.rop).length;
+
+      document.getElementById('kpi-skus').textContent = totalSkus;
+      document.getElementById('kpi-valor').textContent = '$' + valorTotal.toLocaleString('es-MX', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      document.getElementById('kpi-alertas').textContent = totalAlertas;
+
+      const filtrados = estado.productos.filter(p =>
+        p.nombre.toLowerCase().includes(textoFiltro) ||
+        p.categoria.toLowerCase().includes(textoFiltro)
+      );
+
+      const tbodyCatalogo = document.getElementById('tabla-catalogo');
+      tbodyCatalogo.innerHTML = filtrados.map(p => {
+        const enAlerta = p.stock <= p.rop;
+        const badgeStock = enAlerta
+          ? `<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-md text-xs font-semibold bg-rose-50 text-rose-700 border border-rose-200">
+               <svg class="w-3.5 h-3.5 text-rose-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                 <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/>
+                 <line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/>
+               </svg>
+               ${p.stock}
+             </span>`
+          : `<span class="inline-flex items-center px-2.5 py-0.5 rounded-md text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">${p.stock}</span>`;
+
+        return `
+          <tr class="hover:bg-slate-50/70 transition">
+            <td class="py-3.5 px-6 font-medium text-slate-900">${p.nombre}</td>
+            <td class="py-3.5 px-4 text-slate-500">${p.categoria}</td>
+            <td class="py-3.5 px-4 text-center">${badgeStock}</td>
+            <td class="py-3.5 px-4 text-center text-slate-600 font-medium">${p.rop}</td>
+            <td class="py-3.5 px-4 text-right font-medium text-slate-800">$${p.precio.toFixed(2)}</td>
+            <td class="py-3.5 px-6">
+              <div class="flex items-center justify-center gap-1.5">
+                <button onclick="cambiarStock(${p.id}, -1)" title="Registrar venta (-1)" class="w-7 h-7 rounded-md border border-slate-200 text-slate-600 hover:bg-slate-100 font-semibold transition">−</button>
+                <button onclick="cambiarStock(${p.id}, 1)" title="Registrar entrada (+1)" class="w-7 h-7 rounded-md border border-slate-200 text-slate-600 hover:bg-slate-100 font-semibold transition">+</button>
+                <button onclick="eliminarProducto(${p.id})" title="Eliminar producto" class="w-7 h-7 rounded-md text-slate-400 hover:text-rose-600 hover:bg-rose-50 flex items-center justify-center transition ml-1">
+                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/>
+                  </svg>
+                </button>
+              </div>
+            </td>
+          </tr>
+        `;
+      }).join('');
+
+      const tbodyIO = document.getElementById('tabla-io');
+      tbodyIO.innerHTML = datosIO.map(item => {
+        const estilosABC = {
+          'A': 'bg-amber-50 text-amber-800 border-amber-200',
+          'B': 'bg-blue-50 text-blue-700 border-blue-200',
+          'C': 'bg-slate-100 text-slate-600 border-slate-200'
+        };
+        return `
+          <tr class="hover:bg-slate-50/70 transition">
+            <td class="py-3.5 px-6 font-medium text-slate-900">${item.nombre}</td>
+            <td class="py-3.5 px-4 text-right text-slate-600">${item.demanda.toLocaleString('es-MX')} u/año</td>
+            <td class="py-3.5 px-4 text-right font-semibold text-blue-700">${item.eoq} uds</td>
+            <td class="py-3.5 px-4 text-center text-slate-600">Cada ${item.cicloDias} días</td>
+            <td class="py-3.5 px-4 text-right font-medium text-slate-800">$${item.consumoAnual.toLocaleString('es-MX', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</td>
+            <td class="py-3.5 px-6 text-center">
+              <span class="inline-block px-2.5 py-0.5 rounded-full text-xs font-bold border ${estilosABC[item.claseABC]}">
+                Clase ${item.claseABC}
+              </span>
+            </td>
+          </tr>
+        `;
+      }).join('');
+
+      const tbodyKardex = document.getElementById('tabla-kardex');
+      tbodyKardex.innerHTML = estado.kardex.slice(0, 15).map(mov => {
+        const esEntrada = mov.cantidad.startsWith('+');
+        const badgeTipo = esEntrada
+          ? 'bg-emerald-50 text-emerald-700 border-emerald-200'
+          : 'bg-rose-50 text-rose-700 border-rose-200';
+        return `
+          <tr class="hover:bg-slate-50/70 transition">
+            <td class="py-3 px-6 text-xs text-slate-500">${mov.fecha}</td>
+            <td class="py-3 px-4 font-medium text-slate-800">${mov.producto}</td>
+            <td class="py-3 px-4">
+              <span class="inline-block px-2 py-0.5 rounded text-xs font-medium border ${badgeTipo}">${mov.tipo}</span>
+            </td>
+            <td class="py-3 px-4 text-center font-semibold ${esEntrada ? 'text-emerald-600' : 'text-rose-600'}">${mov.cantidad}</td>
+            <td class="py-3 px-6 text-right font-semibold text-slate-800">${mov.saldo} uds</td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    function obtenerFechaHoraActual() {
+      const ahora = new Date();
+      const f = ahora.toLocaleDateString('es-MX', { day: '2-digit', month: '2-digit', year: 'numeric' });
+      const h = ahora.toLocaleTimeString('es-MX', { hour: '2-digit', minute: '2-digit', hour12: false });
+      return `${f} ${h}`;
+    }
+
+    function cambiarStock(idProducto, delta) {
+      const prod = estado.productos.find(p => p.id === idProducto);
+      if (!prod) return;
+      if (prod.stock + delta < 0) return;
+
+      prod.stock += delta;
+      estado.kardex.unshift({
+        fecha: obtenerFechaHoraActual(),
+        producto: prod.nombre,
+        tipo: delta > 0 ? 'Entrada / Surtido' : 'Salida / Venta',
+        cantidad: delta > 0 ? `+${delta}` : `${delta}`,
+        saldo: prod.stock
+      });
+
+      guardarEnLocalStorage();
+      actualizarPantalla();
+    }
+
+    function eliminarProducto(idProducto) {
+      const prod = estado.productos.find(p => p.id === idProducto);
+      if (!prod) return;
+      if (!confirm(`¿Seguro que deseas eliminar "${prod.nombre}" del catálogo?`)) return;
+
+      estado.productos = estado.productos.filter(p => p.id !== idProducto);
+      guardarEnLocalStorage();
+      actualizarPantalla();
+    }
+
+    function abrirModalProducto() {
+      document.getElementById('modal-producto').classList.remove('hidden');
+      document.getElementById('modal-producto').classList.add('flex');
+    }
+
+    function cerrarModalProducto() {
+      document.getElementById('modal-producto').classList.add('hidden');
+      document.getElementById('modal-producto').classList.remove('flex');
+      document.getElementById('form-producto').reset();
+    }
+
+    function guardarNuevoProducto(e) {
+      e.preventDefault();
+      const nombre = document.getElementById('inp-nombre').value.trim();
+      const categoria = document.getElementById('inp-categoria').value;
+      const precio = parseFloat(document.getElementById('inp-precio').value);
+      const stock = parseInt(document.getElementById('inp-stock').value, 10);
+      const rop = parseInt(document.getElementById('inp-rop').value, 10);
+      const demanda = parseInt(document.getElementById('inp-demanda').value, 10);
+      const costoOrden = parseFloat(document.getElementById('inp-orden').value);
+      const costoMantener = parseFloat(document.getElementById('inp-mantener').value);
+
+      const nuevoId = estado.productos.length > 0 ? Math.max(...estado.productos.map(p => p.id)) + 1 : 1;
+
+      estado.productos.push({
+        id: nuevoId,
+        nombre,
+        categoria,
+        stock,
+        rop,
+        precio,
+        demanda,
+        costoOrden,
+        costoMantener
+      });
+
+      estado.kardex.unshift({
+        fecha: obtenerFechaHoraActual(),
+        producto: nombre,
+        tipo: 'Entrada / Alta Inicial',
+        cantidad: `+${stock}`,
+        saldo: stock
+      });
+
+      guardarEnLocalStorage();
+      actualizarPantalla();
+      cerrarModalProducto();
+    }
+
+    function abrirModalSQL() {
+      document.getElementById('modal-sql').classList.remove('hidden');
+      document.getElementById('modal-sql').classList.add('flex');
+    }
+
+    function cerrarModalSQL() {
+      document.getElementById('modal-sql').classList.add('hidden');
+      document.getElementById('modal-sql').classList.remove('flex');
+    }
+
+    function exportarJSON() {
+      const datosExportar = {
+        empresa: 'Papelería "Punto y Coma"',
+        fechaExportacion: new Date().toISOString(),
+        productos: estado.productos,
+        kardex: estado.kardex
+      };
+      const blob = new Blob([JSON.stringify(datosExportar, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const enlace = document.createElement('a');
+      enlace.href = url;
+      enlace.download = 'inventario_papeleria_punto_y_coma.json';
+      enlace.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function restaurarDatosIniciales() {
+      if (!confirm('¿Deseas restaurar los 10 productos y movimientos iniciales de la papelería?')) return;
+      estado = {
+        productos: JSON.parse(JSON.stringify(productosIniciales)),
+        kardex: JSON.parse(JSON.stringify(kardexInicial))
+      };
+      guardarEnLocalStorage();
+      actualizarPantalla();
+    }
+
+    iniciarSistema();
+  </script>
 </body>
 </html>
